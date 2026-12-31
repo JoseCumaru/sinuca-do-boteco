@@ -1,0 +1,36 @@
+SINUCA DO BOTECO: VERSÃO ORIGINAL COM SALAS ONLINE
+
+Esta versão foi adaptada a partir do HTML original enviado por José. A interface, o cenário, os controles e as regras vieram desse arquivo; a integração de salas foi substituída por uma conexão PeerJS/WebRTC adequada a uma hospedagem estática.
+
+ARQUIVOS
+- index.html: jogo adaptado.
+- room.js: conexão e sincronização das salas.
+- LEIA-ME.txt: estas orientações.
+
+PUBLICAR NO GITHUB PAGES
+1. Crie ou abra o repositório onde quer publicar o jogo.
+2. Envie index.html e room.js para a mesma pasta na raiz do repositório, sem uma pasta extra em volta. Este arquivo de instruções é opcional.
+3. No repositório, abra Settings > Pages.
+4. Em Build and deployment, selecione Deploy from a branch. Escolha a branch main, a pasta / (root) e salve.
+5. Aguarde a publicação e abra o endereço mostrado na seção Pages. Se o repositório já tiver conteúdo, confira antes de substituir qualquer arquivo existente.
+
+Orientações oficiais: https://docs.github.com/pt/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site
+
+COMO JOGAR JUNTO
+- Cada pessoa abre o mesmo endereço publicado e escolhe um apelido.
+- Todos digitam o mesmo código com letras sem acento e números. O código é convertido para minúsculas, e outros caracteres são removidos.
+- A primeira pessoa que conseguir abrir o código cria a sala e precisa permanecer nela. As demais entram com o mesmo código. O limite configurado é de oito pessoas incluindo o anfitrião.
+- A sala termina quando o anfitrião sai ou sua conexão cai. O estado é temporário e não é salvo para continuar depois. Ao entrar ou sair alguém, a distribuição de times e turnos pode mudar, conforme a lógica do jogo.
+- Se uma conexão falhar, volte ao início e tente novamente. Algumas redes restritivas podem impedir a conexão direta.
+
+LIMITAÇÕES E PRIVACIDADE
+- GitHub Pages hospeda os arquivos, mas não fornece sozinho as salas. O jogo carrega bibliotecas pela internet e usa um serviço público externo de sinalização PeerJS, além de conexões WebRTC entre o anfitrião e as demais pessoas. O funcionamento depende desses serviços, dos navegadores e das redes; não há garantia de disponibilidade, e não foi configurado um servidor TURN próprio.
+- O código da sala não é uma senha nem há autenticação. Alguém que o descubra poderá tentar entrar. Use códigos pouco previsíveis e compartilhe apenas com pessoas de confiança.
+- Como as conexões são diretas, participantes podem ter seu endereço de rede exposto aos outros participantes. Não use para informações sensíveis.
+- Qualquer participante pode alterar o estado do jogo; não há proteção contra trapaça. Não use para apostas ou disputas que exijam validação confiável.
+
+O QUE FOI VERIFICADO
+- Teste automatizado no HTML original adaptado, usando navegadores no mesmo ambiente e o serviço de sinalização real: entrada em sala, tacadas do anfitrião e de um convidado, estado das bolas, turnos e reinício.
+- Entrada de um terceiro participante durante a partida, estado e ordem dos jogadores, TV, música, personagens e encerramento quando o anfitrião sai.
+- A física foi avançada de forma controlada nos testes de integração. Uma checagem visual separada verificou a renderização da tela inicial.
+- Não houve teste entre aparelhos e redes físicas diferentes, teste completo de todas as regras ou publicação no GitHub Pages. Faça um teste entre dois aparelhos em redes diferentes após publicar.
